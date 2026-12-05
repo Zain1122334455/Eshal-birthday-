@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Eshal ❤️</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#fff;background:radial-gradient(circle at top,#55204f 0,#210f32 48%,#100b20 100%);display:flex;align-items:center;justify-content:center;text-align:center;overflow-x:hidden;padding:22px}
+  .card{width:min(620px,100%);padding:34px 24px;border:1px solid rgba(255,255,255,.22);border-radius:28px;background:rgba(255,255,255,.09);box-shadow:0 20px 70px rgba(0,0,0,.35);backdrop-filter:blur(8px);position:relative;z-index:2}
+  .small{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#ffd6e8}
+  h1{font-size:clamp(36px,9vw,62px);margin:14px 0;color:#ffe0ed;text-shadow:0 0 24px #ff7ab6}
+  p{font-size:18px;line-height:1.65;color:#fff0f6}
+  button{border:0;border-radius:999px;padding:14px 25px;margin:10px 6px;background:#ff78ad;color:#32112a;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 8px 24px #0004}
+  button:hover{transform:translateY(-2px)}
+  .hidden{display:none}
+  .cake{font-size:88px;margin:12px 0;animation:bob 2s infinite ease-in-out}
+  @keyframes bob{50%{transform:translateY(-9px)}}
+  .heart{position:fixed;bottom:-30px;animation:float 7s linear infinite;opacity:.65;z-index:1}
+  @keyframes float{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+  #fireworks{position:fixed;inset:0;pointer-events:none;z-index:3}
+  .wish{font-size:19px}
+  .signature{color:#ffd1e5;font-style:italic;margin-top:24px}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<main class="card">
+  <section id="start">
+    <div class="small">a little surprise for someone special</div>
+    <h1>Hey Eshal ❤️</h1>
+    <p>I picked a song for you.<br>Tap below and let your birthday surprise begin. 💗</p>
+    <button onclick="begin()">Play our song 🎵</button>
+  </section>
+
+  <div id="playerWrap" class="hidden" style="margin:18px auto 0">
+    <audio id="songPlayer" controls loop preload="auto" style="width:min(340px,100%)">
+      <source src="Hum.mp3" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
+    <p style="font-size:13px;color:#ffd6e8">Our song is playing for you ❤️</p>
+  </div>
+
+  <section id="cakePage" class="hidden">
+    <div class="small">today is all about you</div>
+    <h1>Happy Birthday!</h1>
+    <div class="cake">🎂</div>
+    <p>Make a wish, Eshal. You deserve all the happiness in the world. 💗</p>
+    <button onclick="showWish()">Open your birthday wish 💌</button>
+  </section>
+
+  <section id="wishPage" class="hidden">
+    <div class="small">for my favourite person</div>
+    <h1>Happy Birthday Eshal ❤️</h1>
+    <p class="wish">I hope your day is as beautiful as your smile. May this new year of your life bring you endless happiness, peace, success and all the little things your heart wishes for. I'm really lucky to have you in my life. Keep smiling, keep shining, and never forget how special you are to me. ❤️</p>
+    <p class="signature">With love, always ❤️</p>
+    <button onclick="showQuestion()">One more surprise 🎆</button>
+  </section>
+
+  <section id="questionPage" class="hidden">
+    <div class="small">one little question</div>
+    <h1>I love you so much, Eshal ❤️</h1>
+    <p>Do you like me? 🥺</p>
+    <div id="answerArea" style="position:relative;min-height:125px;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap">
+      <button id="yesBtn" onclick="sayYes()">Yes ❤️</button>
+      <button id="noBtn" type="button" onmouseenter="moveNo()" ontouchstart="moveNo()" onclick="moveNo()">No 🙈</button>
+    </div>
+    <p id="yesMessage" class="hidden" style="font-size:22px;color:#ffd6e8">YAYYY! You just made me the happiest person ❤️🥹</p>
+  </section>
+</main>
+<script>
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function begin(){
+  show('cakePage');
+  const wrap=document.getElementById('playerWrap');
+  const player=document.getElementById('songPlayer');
+  wrap.classList.remove('hidden');
+  player.play().catch(()=>{});
+  burst();for(let i=0;i<18;i++)heart();
+}
+function showWish(){show('wishPage');burst()}
+function celebrate(){showQuestion()}
+function showQuestion(){show('questionPage');burst();for(let i=0;i<20;i++)heart()}
+function moveNo(){
+  const btn=document.getElementById('noBtn');
+  const area=document.getElementById('answerArea');
+  const maxX=Math.max(0,area.clientWidth-btn.offsetWidth);
+  const maxY=Math.max(0,area.clientHeight-btn.offsetHeight);
+  btn.style.position='absolute';
+  btn.style.left=Math.random()*maxX+'px';
+  btn.style.top=Math.random()*maxY+'px';
+}
+function sayYes(){
+  document.getElementById('yesMessage').classList.remove('hidden');
+  document.getElementById('yesBtn').classList.add('hidden');
+  document.getElementById('noBtn').classList.add('hidden');
+  burst();for(let i=0;i<30;i++)heart();
+}
+function heart(){const e=document.createElement('div');e.className='heart';e.textContent=['❤','💗','✨'][Math.floor(Math.random()*3)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*22)+'px';e.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),11000)}
+const c=document.getElementById('fireworks'),ctx=c.getContext('2d');let particles=[];
+function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',resize);resize();
+function burst(){for(let k=0;k<5;k++){let x=Math.random()*innerWidth,y=Math.random()*innerHeight*.65;for(let i=0;i<42;i++){let a=Math.PI*2*i/42,s=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*20,h:Math.random()*360})}}}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life-->0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;ctx.fillStyle=`hsla(${p.h},100%,70%,${p.life/85})`;ctx.fillRect(p.x,p.y,3,3)}requestAnimationFrame(draw)}draw();
+setInterval(()=>{if(!document.getElementById('cakePage').classList.contains('hidden')||!document.getElementById('wishPage').classList.contains('hidden'))burst()},2600);
+</script>
+</body>
+</html>
